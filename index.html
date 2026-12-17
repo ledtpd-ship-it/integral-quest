@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>積分ダンジョン ― 賢者の遺産 ― v87</title>
+<title>積分ダンジョン ― 賢者の遺産 ― v88</title>
 <style>
 :root{
   color-scheme:dark;
@@ -620,6 +620,17 @@ html:has(#app>.story){overflow-anchor:none;}
 .world-map .map-marker.cleared:not(.selected):after{border-color:transparent}
 .world-map .map-label.locked{opacity:.55}
 .world-map .map-label.cleared:not(.selected){border-color:#9c824f}
+
+/* v88: standalone, black staff roll; native video preserves the approved animation and score. */
+html.staff-roll-active,body.staff-roll-active{overflow:hidden;overscroll-behavior:none;background:#000;}
+.staff-roll-screen{position:fixed;inset:0;z-index:99999;background:#000;color:#fff;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;overflow:hidden;touch-action:manipulation;}
+.staff-roll-screen video{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000;grid-area:1/1;}
+.staff-roll-tools{grid-area:1/1;align-self:end;justify-self:center;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px 12px max(8px,env(safe-area-inset-bottom));z-index:1;opacity:.65;}
+.staff-roll-tools:focus-within,.staff-roll-tools:hover{opacity:1;}
+.staff-roll-tools button,.staff-roll-message button{background:#111;color:#ddd;border:1px solid #555;box-shadow:none;font-size:12px;padding:7px 12px;min-height:34px;touch-action:manipulation;}
+.staff-roll-message{grid-area:1/1;z-index:2;max-width:min(90%,480px);padding:20px;background:#000e;text-align:center;line-height:1.7;}
+.staff-roll-message[hidden]{display:none;}
+
 </style>
 
 </head>
@@ -634,7 +645,7 @@ html:has(#app>.story){overflow-anchor:none;}
     <div class="header-actions"><button id="sound" aria-pressed="false">サウンド OFF</button><label class="volume-control" for="bgmVolume">音量 <input id="bgmVolume" type="range" min="0" max="100" value="45" aria-label="サウンド音量"></label><button id="home">地図</button></div>
   </header>
   <div id="app" class="panel" aria-live="polite"></div>
-  <footer>試作版 v87 / 数式は内蔵SVG表示 / 暗算向け不定積分55問 / 全10章・原典図鑑つき / 制限時間・戦闘演出・オリジナルBGM・効果音つき / 成績はこのページを開いている間のみ保持されます。</footer>
+  <footer>試作版 v88 / 数式は内蔵SVG表示 / 暗算向け不定積分55問 / 全10章・原典図鑑つき / 制限時間・戦闘演出・オリジナルBGM・効果音つき / 成績はこのページを開いている間のみ保持されます。</footer>
 </main>
 <script src="monsters.js?v=80"></script>
 <script src="landscapes-v80.js"></script>
@@ -1145,10 +1156,35 @@ function showDefeat(reason){window.scrollTo(0,0);
   const a=add('div',undefined,'actions');a.append(btn('もう一度挑戦',retryBattle,'primary'),btn('地図へ',map));renderMath();
 }
 
+
+// v88: play the approved credits after the final epilogue, without mixing the game BGM.
+function playStaffRoll(onDone){
+  if(phase==='staff-roll')return;
+  invalidate();phase='staff-roll';setBgm(null);stopSfx();
+  const main=document.querySelector('main');
+  const overlay=el('div',undefined,'staff-roll-screen');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','スタッフロール');
+  const video=document.createElement('video');video.playsInline=true;video.setAttribute('playsinline','');video.preload='auto';video.muted=!soundOn;video.volume=Number(volumeControl.value)/100;video.setAttribute('aria-label','積分ダンジョン スタッフロール');
+  const controls=el('div',undefined,'staff-roll-tools');
+  const message=el('div',undefined,'staff-roll-message');message.hidden=true;
+  const status=el('p','');status.setAttribute('role','status');
+  let finished=false;
+  const finishRoll=()=>{if(finished)return;finished=true;video.pause();video.removeAttribute('src');video.load();window.removeEventListener('pagehide',pauseOnHide);overlay.remove();main.inert=false;document.documentElement.classList.remove('staff-roll-active');document.body.classList.remove('staff-roll-active');onDone();};
+  const pauseOnHide=()=>{video.pause();};
+  const attempt=()=>{if(finished)return;message.hidden=true;try{const p=video.play();if(p&&p.catch)p.catch(()=>{if(!finished&&video.paused){message.hidden=false;status.textContent=video.error?'映像を読み込めませんでした。再読み込みするか、攻略結果へ進んでください。':'再生ボタンを押してスタッフロールを開始してください。';}});}catch{if(!finished){message.hidden=false;status.textContent='再生ボタンを押してください。';}}};
+  const playback=btn('一時停止',()=>{if(video.paused)attempt();else video.pause();});
+  const audioToggle=btn(soundOn?'音声 ON':'音声 OFF',()=>{setSound(!soundOn);video.muted=!soundOn;audioToggle.textContent=soundOn?'音声 ON':'音声 OFF';});
+  controls.append(playback,audioToggle,btn('スキップ',finishRoll));
+  message.append(status,btn('再生する',()=>{if(video.error){video.src='ending_staff_roll_revised.mp4';video.load();}attempt();}),btn('攻略結果へ',finishRoll));
+  video.addEventListener('play',()=>{playback.textContent='一時停止';message.hidden=true;});video.addEventListener('pause',()=>{playback.textContent='再生';});video.addEventListener('ended',finishRoll,{once:true});
+  video.addEventListener('error',()=>{if(finished)return;message.hidden=false;status.textContent='スタッフロールを読み込めませんでした。映像ファイルの登録をご確認ください。';});
+  overlay.append(video,controls,message);main.inert=true;document.documentElement.classList.add('staff-roll-active');document.body.classList.add('staff-roll-active');document.body.append(overlay);window.addEventListener('pagehide',pauseOnHide);
+  video.src='ending_staff_roll_revised.mp4';attempt();
+}
+
 function finish(){
   battleMusic(false);invalidate();phase='finished';const total=mistakes+hints, stars=total===0?3:total<=2?2:1;
   const first=!cleared[st];cleared[st]=Math.max(cleared[st],stars);
-  if(first)playStory(chapterStories[st].after,()=>victory(stars),'攻略結果へ');else victory(stars);
+  if(first){const last=st===stages.length-1;playStory(chapterStories[st].after,()=>last?playStaffRoll(()=>victory(stars)):victory(stars),last?'スタッフロールへ':'攻略結果へ');}else victory(stars);
 }
 function victory(stars){window.scrollTo(0,0);setBgm(st===stages.length-1?'ending':'hope');invalidate();phase='finished';
   app.replaceChildren();
@@ -1159,6 +1195,7 @@ function victory(stars){window.scrollTo(0,0);setBgm(st===stages.length-1?'ending
   if(st===stages.length-1) add('p',cleared.every(Boolean)?'積分魔王を倒した！ すべての章を攻略しました。':'積分魔王を倒した！ 未攻略の章には地図から挑戦できます。','feedback');
   const a=add('div',undefined,'actions');
   if(st<stages.length-1) a.append(btn('次の章へ',()=>start(st+1),'primary'));
+  else a.append(btn('スタッフロールをもう一度見る',()=>playStaffRoll(()=>victory(stars)),'primary'));
   a.append(btn('積分の書',showBook),btn('地図へ',map),btn('再挑戦',()=>start(st)));
 }
 
