@@ -591,6 +591,16 @@ body:has(#app>.story) .volume-control input,body:has(#app>.battleframe) .volume-
 @media(min-height:660px) and (orientation:portrait){
  .scene .monsterWrap:not([data-monster="slime"]){inset:3% 0 max(22px,9%);}
 }
+
+/* v77: portrait-style enemy framing; lower bodies and wings may extend beyond the existing frame. */
+.scene .monsterWrap:not([data-monster="slime"])>div,
+.story .encounter-art .monsterWrap:not([data-monster="slime"])>div{position:relative;overflow:visible}
+.scene .monsterWrap:not([data-monster="slime"]) .monster-art,
+.story .encounter-art .monsterWrap:not([data-monster="slime"]) .monster-art{
+ position:absolute;left:50%;top:var(--monster-crop-top,0%);translate:var(--monster-crop-x,-50%) 0;
+ height:var(--monster-height);max-height:none;max-width:none;width:auto;object-fit:contain;
+}
+.scene:has(.monsterWrap:not([data-monster="slime"])) .enemy-name{z-index:3;text-shadow:0 1px 3px #000,0 0 6px #000,0 0 12px #000;background:linear-gradient(90deg,transparent,#071022ad 25%,#071022ad 75%,transparent);}
 </style>
 
 </head>
@@ -605,7 +615,7 @@ body:has(#app>.story) .volume-control input,body:has(#app>.battleframe) .volume-
     <div class="header-actions"><button id="sound" aria-pressed="false">サウンド OFF</button><label class="volume-control" for="bgmVolume">音量 <input id="bgmVolume" type="range" min="0" max="100" value="45" aria-label="サウンド音量"></label><button id="home">地図</button></div>
   </header>
   <div id="app" class="panel" aria-live="polite"></div>
-  <footer>試作版 v76 / 数式は内蔵SVG表示 / 暗算向け不定積分55問 / 全10章・原典図鑑つき / 制限時間・戦闘演出・オリジナルBGM・効果音つき / 成績はこのページを開いている間のみ保持されます。</footer>
+  <footer>試作版 v77 / 数式は内蔵SVG表示 / 暗算向け不定積分55問 / 全10章・原典図鑑つき / 制限時間・戦闘演出・オリジナルBGM・効果音つき / 成績はこのページを開いている間のみ保持されます。</footer>
 </main>
 <script src="monsters.js"></script>
 <script src="bgm.js"></script>
@@ -616,19 +626,21 @@ const ART_BOOKS=["data:image/webp;base64,UklGRqxgAgBXRUJQVlA4WAoAAAAQAAAAfwIAfwI
 
 const MONSTER_VIEW={
 slime:{battle:65,encounter:54},
-flame:{battle:92,encounter:72},
-serpent:{battle:94,encounter:74},
-spirit:{battle:100,encounter:80},
-eye:{battle:104,encounter:85},
-guardian:{battle:98,encounter:87},
-mimic:{battle:97,encounter:89},
-lich:{battle:99,encounter:91},
-knight:{battle:105,encounter:93},
-dragon:{battle:100,encounter:95}
+flame:{battle:137,encounter:118,cropTop:"-5%",cropX:"-63%"},
+serpent:{battle:135,encounter:119,cropTop:"5%",cropX:"-53%"},
+spirit:{battle:145,encounter:127,cropTop:"-24%",cropX:"-50%"},
+eye:{battle:150,encounter:130,cropTop:"-7%",cropX:"-56%"},
+guardian:{battle:133,encounter:118,cropTop:"5%",cropX:"-50%"},
+mimic:{battle:140,encounter:122,cropTop:"5%",cropX:"-55%"},
+lich:{battle:140,encounter:122,cropTop:"0%",cropX:"-40%"},
+knight:{battle:165,encounter:145,cropTop:"-26%",cropX:"-39%"},
+dragon:{battle:140,encounter:122,cropTop:"5%",cropX:"-50%"}
 };
 function setMonsterViewVars(el,key,mode){
  const conf=MONSTER_VIEW[key]||{};
  el.style.setProperty('--monster-height',(conf[mode]||80)+'%');
+ if(conf.cropTop)el.style.setProperty('--monster-crop-top',conf.cropTop);
+ if(conf.cropX)el.style.setProperty('--monster-crop-x',conf.cropX);
  el.dataset.monster=key;
 }
 const MONSTERS = {
