@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>積分ダンジョン ― 賢者の遺産 ― v63</title>
+<title>積分ダンジョン ― 賢者の遺産 ― v74</title>
 <style>
 :root{
   color-scheme:dark;
@@ -499,6 +499,89 @@ button{border-color:#85714d;border-radius:7px;background:linear-gradient(180deg,
 @keyframes accentTrail{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--trail-angle,-25deg)) scaleX(.1)}30%{opacity:.85;transform:translate(-50%,-50%) rotate(var(--trail-angle,-25deg)) scaleX(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--trail-angle,-25deg)) scaleX(1.18)}}
 @keyframes accentOrbit{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}25%{opacity:.65}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
 @media(prefers-reduced-motion:reduce){.fx-accent,.fx-trail,.fx-orbit{display:none!important}}
+
+/* v74: gameplay-first layout; keep the title on the world map only. */
+body:has(#app>.story) header>div:first-child,
+body:has(#app>.battleframe) header>div:first-child,
+body:has(#app>.story) footer,body:has(#app>.battleframe) footer{display:none}
+body:has(#app>.story) header,body:has(#app>.battleframe) header{justify-content:flex-end;align-items:center;margin:0 0 6px;min-height:30px}
+body:has(#app>.story) .header-actions,body:has(#app>.battleframe) .header-actions{width:100%;justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+body:has(#app>.story) .header-actions button,body:has(#app>.battleframe) .header-actions button{padding:5px 10px;min-height:32px;font-size:12px;white-space:nowrap}
+body:has(#app>.story) .volume-control input,body:has(#app>.battleframe) .volume-control input{width:55px}
+@media(max-width:760px),(max-height:700px){
+ body:has(#app>.story) main,body:has(#app>.battleframe) main{padding:6px 8px 8px}
+ body:has(#app>.paged-story) main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:max(6px,env(safe-area-inset-bottom));overflow:hidden}
+ #app:has(>.paged-story){flex:1;min-height:0;display:flex;flex-direction:column;padding:0;gap:5px}
+ #app>.story.paged-story{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;width:min(100%,760px);overflow:hidden}
+ #app>.story.paged-story>.speaker{flex:none;margin:0;padding:0 2px;font-size:11px;line-height:1.4}
+ #app>.story.paged-story>.resident-art,#app>.story.paged-story>.encounter-art,#app>.story.paged-story>.standalone-story-art{flex:none;height:min(29dvh,calc((100vw - 16px)*.5625),220px);min-height:0;max-height:none;width:100%;aspect-ratio:auto;margin:0 auto;border-radius:7px}
+ #app>.story.paged-story>.standalone-story-art>.landscape{object-fit:contain;background:#0b1324}
+ #app>.story.paged-story>.story-reading{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border:1px solid #b39766;border-radius:10px;background:linear-gradient(180deg,#233857,#111b2d 75%);padding:10px 12px;color:var(--text);font-size:clamp(15px,3.8vw,18px);line-height:1.68;overflow-wrap:anywhere}
+ .story-reading h2{font-family:"Yu Mincho",serif;color:var(--gold);font-size:1.16em;line-height:1.4;margin:0 0 5px;text-align:left}
+ .story-reading .reading-name{font-size:.86em;font-weight:700;color:var(--gold);line-height:1.35;margin:0 0 3px}
+ .story-reading .reading-name.hero-turn{color:var(--sky)}
+ .story-reading p{font-family:inherit;color:inherit;white-space:pre-wrap;max-width:none!important;font-size:inherit!important;line-height:inherit!important;margin:0 0 7px!important;padding:0!important}
+ .story-reading>*:last-child{margin-bottom:0!important}
+ #app:has(>.paged-story)>.story-actions{flex:none;position:static;transform:none;left:auto;bottom:auto;width:min(100%,760px);margin:0 auto;grid-template-rows:14px 44px;padding:3px 5px 5px;gap:3px 5px;box-shadow:none}
+ #app:has(>.paged-story)>.story-actions .story-progress{line-height:14px;font-size:11px}
+ #app>.story:not(.paged-story)>.relic-illustration{height:clamp(100px,22dvh,165px);aspect-ratio:auto;margin-bottom:6px}
+ #app>.story:not(.paged-story)>.speaker{margin-bottom:4px}
+ /* A knowledge page remains freely scrollable, including derivations and examples. */
+ #app:has(>.battleframe){padding:7px;border-radius:8px;display:flex;flex-direction:column;gap:4px;box-shadow:none}
+ #app:has(>.battleframe)>.chapterline{margin:0;gap:2px;align-items:center;line-height:1.25}
+ #app:has(>.battleframe)>.chapterline .tag{font-size:11px;letter-spacing:0}
+ #app:has(>.battleframe)>.chapterline .muted{font-size:10px}
+ #app:has(>.battleframe)>.battleframe{padding:3px;margin:0;border-radius:7px}
+ #app:has(>.battleframe) .scene{height:clamp(105px,23dvh,210px);width:100%;max-width:640px;aspect-ratio:auto;margin:0 auto}
+ #app:has(>.battleframe) .scene .enemy-name{font-size:15px;bottom:2px;line-height:1.2}
+ #app:has(>.battleframe)>.stats{margin:0;gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #app:has(>.battleframe) .stat{font-size:11px;line-height:1.3;padding:4px 6px}
+ #app:has(>.battleframe) .bar{height:5px;margin-top:3px}
+ #app:has(>.battleframe)>.prompt{font-size:13px;line-height:1.3;margin:0}
+ #app:has(>.battleframe)>.formulaBox{font-size:clamp(19px,5vw,25px);margin:0;padding:3px 6px;min-height:45px;display:grid;align-content:center}
+ #app:has(>.battleframe)>.timer{margin:0;padding:3px 8px;line-height:1.15}
+ #app:has(>.battleframe)>.timer.with-hint{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;align-items:center}
+ #app:has(>.battleframe) .timer.with-hint>.timerline{grid-column:1;grid-row:1}
+ #app:has(>.battleframe) .timer.with-hint>.bar{grid-column:1;grid-row:2}
+ #app:has(>.battleframe) .timer.with-hint>.actions{grid-column:2;grid-row:1/3;margin:0;align-self:stretch;display:flex;align-items:center}
+ #app:has(>.battleframe) .timer.with-hint>.actions button{min-height:32px;padding:4px 8px;font-size:11px;text-align:center;white-space:nowrap}
+
+ #app:has(>.battleframe) .timerline{font-size:11px}
+ #app:has(>.battleframe) .timerline strong{font-size:17px;line-height:1.2}
+ #app:has(>.battleframe)>.compact-help{font-size:10px;margin:0;text-align:center;line-height:1.2}
+ #app:has(>.battleframe)>.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0}
+ #app:has(>.battleframe) .choice{min-width:0;min-height:48px;padding:5px 4px;font-size:clamp(14px,3.8vw,18px);line-height:1.2}
+ #app:has(>.battleframe) .choice .num{width:19px;height:19px;margin-right:4px;font-size:11px}
+ #app:has(>.battleframe) .choice .math{overflow:visible;min-width:0}
+ #app:has(>.battleframe) .choice .offline-math{width:100%}
+ #app:has(>.battleframe) .choice .offline-math svg{max-width:100%;height:auto}
+ #app:has(>.battleframe)>.choices.wide-answers{grid-template-columns:minmax(0,1fr)}
+ #app:has(>.battleframe)>.choices.wide-answers .choice{min-height:43px;padding:3px 6px;font-size:16px}
+ #app:has(>.battleframe)>.feedback{font-size:12px;line-height:1.4;padding:5px 8px;margin:0}
+ #app:has(>.battleframe)>details{margin:0;padding:5px 8px;font-size:13px}
+ #app:has(>.battleframe)>.actions{margin:0;gap:5px}
+ #app:has(>.battleframe)>.actions button{width:100%;padding:7px 9px;min-height:40px;text-align:center;font-size:13px;line-height:1.3}
+ #app:has(>.battleframe).short-battle .scene{height:clamp(74px,16dvh,130px)}
+ #app:has(>.battleframe).short-battle .choice{min-height:42px}
+ #app:has(>.battleframe).short-battle .compact-help{display:none}
+}
+@media(max-width:760px) and (max-height:520px) and (orientation:landscape), (max-height:520px) and (orientation:landscape){
+ #app>.story.paged-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch}
+ #app>.story.paged-story>.speaker{grid-column:1/-1}
+ #app>.story.paged-story>.resident-art,#app>.story.paged-story>.encounter-art,#app>.story.paged-story>.standalone-story-art{height:100%;max-height:100%;width:100%;margin:0;align-self:stretch}
+ #app>.story.paged-story>.story-reading{min-height:0;height:100%;font-size:15px}
+ #app:has(>.battleframe){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:start;gap:4px 8px}
+ #app:has(>.battleframe)>.chapterline{grid-column:1/-1}
+ #app:has(>.battleframe)>.battleframe{grid-column:1;grid-row:2/6;align-self:stretch}
+ #app:has(>.battleframe) .scene{height:clamp(125px,47dvh,220px)}
+ #app:has(>.battleframe)>.stats{grid-column:1;grid-row:6}
+ #app:has(>.battleframe)>.prompt,#app:has(>.battleframe)>.formulaBox,#app:has(>.battleframe)>.timer,#app:has(>.battleframe)>.compact-help,#app:has(>.battleframe)>.choices{grid-column:2}
+ #app:has(>.battleframe)>.feedback,#app:has(>.battleframe)>details,#app:has(>.battleframe)>.actions{grid-column:1/-1}
+ #app:has(>.battleframe) .compact-help{display:none}
+ #app:has(>.battleframe)>.choices.wide-answers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app:has(>.battleframe).short-battle .scene{height:clamp(125px,47dvh,220px)}
+}
+
 </style>
 
 </head>
@@ -513,7 +596,7 @@ button{border-color:#85714d;border-radius:7px;background:linear-gradient(180deg,
     <div class="header-actions"><button id="sound" aria-pressed="false">サウンド OFF</button><label class="volume-control" for="bgmVolume">音量 <input id="bgmVolume" type="range" min="0" max="100" value="45" aria-label="サウンド音量"></label><button id="home">地図</button></div>
   </header>
   <div id="app" class="panel" aria-live="polite"></div>
-  <footer>試作版 v63 / 数式は内蔵SVG表示 / 暗算向け不定積分55問 / 全10章・原典図鑑つき / 制限時間・戦闘演出・オリジナルBGM・効果音つき / 成績はこのページを開いている間のみ保持されます。</footer>
+  <footer>試作版 v74 / 数式は内蔵SVG表示 / 暗算向け不定積分55問 / 全10章・原典図鑑つき / 制限時間・戦闘演出・オリジナルBGM・効果音つき / 成績はこのページを開いている間のみ保持されます。</footer>
 </main>
 <script src="monsters.js"></script>
 <script src="bgm.js"></script>
@@ -711,7 +794,7 @@ function animateHP(stat,from,to){const bar=stat?.querySelector('.bar>i');if(!bar
 
 let remaining=0,deadline=0,tickID=null,viewToken=0,storySeen=false,storyIndex=0;
 function stopTimer(){if(tickID!==null){clearInterval(tickID);tickID=null;remaining=Math.max(0,deadline-performance.now());}}
-function invalidate(){stopTimer();viewToken++;document.querySelector('#home').disabled=false;}
+function invalidate(){stopTimer();app.classList.remove('short-battle');viewToken++;document.querySelector('#home').disabled=false;}
 function updateClock(){const d=app.querySelector('.timer'),n=app.querySelector('#seconds'),bar=app.querySelector('#timebar');if(!d)return;n.textContent=(Math.ceil(remaining/100)/10).toFixed(1)+' 秒';bar.style.width=(remaining/(questionLimit()*1000)*100)+'%';d.classList.toggle('urgent',remaining<=3000);}
 function beginTimer(){if(phase!=='answer')return;deadline=performance.now()+remaining;updateClock();tickID=setInterval(()=>{remaining=Math.max(0,deadline-performance.now());updateClock();if(remaining<=0){timeOut();}},50);}
 const storyPages=[{"speaker":"序章　I","title":"一本のリンゴの木","body":"遥か昔、この大地に一本のリンゴの木があった。\nその木の下で、一人の少年が考えていた。\n「なぜリンゴは地面に落ちるのだろう。なぜ星は空を巡るのだろう。」\n小さな疑問から始まった探究は、やがて偉大な学問へとつながっていった。","art":"land"},{"speaker":"序章　II","title":"数学が支えた文明","body":"かつて、この大地には数学と科学技術によって栄えた文明が存在した。人々は自然の法則を解き明かし、海を越える橋を架け、空を駆ける翼を造り上げた。\nその学問の根幹の一つが微分積分学であった。後に賢者と呼ばれる数学者は、学び直すための礎となる積分の知識を、十の原典にまとめた。","art":"bridge"},{"speaker":"序章　III","title":"失われた繁栄","body":"しかし、ある時を境に人々は学びの場から遠ざけられ、知識は次第に失われた。技術は次第に失われ、文明は長い年月をかけて衰退していった。今では、かつての繁栄を伝える遺跡だけが各地に残されている。\n王都アオモリアでも、かつて赤いリンゴが実った果樹園は荒れ果て、木々に残された果実は茶色く枯れていた。","art":"land_withered","openingEffect":"decline","bgm":"sad"},{"speaker":"序章　IV","title":"東の魔城","body":"今、東の地には魔王が君臨していた。各地には魔物が住みつき、人々は脅威に怯えて暮らしていた。\n各地に残る十の原典には、今も読み解くことのできる知識があるという。だが、魔物が占拠する土地に人々は容易に近づくことができない。","art":"castle","bgm":"sad"},{"speaker":"主人公","title":"旅立ち","body":"「古の賢者が残した原典を探し、不定積分の知識を身につけよう。それを足がかりに、失われた学問を取り戻すんだ。まずはアオモリアの果樹園へ。この大地に、もう一度知恵の光を取り戻そう。」\n―― 賢者の遺産を巡る旅が始まる。","art":"opening_departure","openingEffect":"departure","bgm":"hope"}];
@@ -751,7 +834,91 @@ function eventCinematic(page,previous,d){
  for(let j=0;j<count;j++){const dot=add('i',undefined,'event-spark',fx);dot.style.setProperty('--px',(8+(j*47%85))+'%');dot.style.setProperty('--py',(8+(j*29%80))+'%');dot.style.setProperty('--sz',(2+j%4)+'px');dot.style.setProperty('--delay',((j%6)*.07)+'s');}
  sfx(sound);setTimeout(()=>fx.remove(),2100);
 }
-function playStory(pages,onDone,lastLabel='次へ',i=0){window.scrollTo(0,0);invalidate();phase='story';const page=pages[i];setBgm(storyBgm(page));app.replaceChildren();const d=add('div',undefined,'story'+(page.dialogue?' dialogue-story':' enter-event')+(page.locationIntro?' location-intro':'')+((ART_MONSTERS[page.art]||MONSTERS[page.art])?' encounter-story':''));add('div',page.chapter||page.speaker,'speaker',d);if(ART_MONSTERS[page.art]||MONSTERS[page.art]){const encounter=add('div',undefined,'encounter-art solo-enemy-art',d);addHTML('div',storyArt(page.locationArt||stages.find(stage=>stage.monster===page.art)?.art||'land'),'encounter-bg',encounter);const w=add('div',undefined,'monsterWrap',encounter);setMonsterViewVars(w,page.art,'encounter');addHTML('div',monsterArt(page.art),undefined,w);if(page.dialogue&&page.active==='hero')w.classList.add('listening');}else if(page.art==='book'&&page.knowledge!==undefined){const art=add('div',undefined,'relic-illustration',d);art.append(bookCover(page.knowledge));}else if(page.portrait){residentArt(page,d);}else if(page.soloHero!==undefined){heroOnlyArt(page,d);}else addHTML('div',storyArt(page.art),'standalone-story-art',d);if(page.exchange){add('h2',page.title,undefined,d);add('p',page.body,'encounter-intro',d);const panel=add('div',undefined,'encounter-transcript',d);for(const line of page.exchange){if(line.active==='narration'){add('p',line.body,'encounter-final',panel);continue;}const turn=add('div',undefined,'encounter-turn '+(line.active==='hero'?'hero-turn':'enemy-turn'),panel);add('div',line.speaker,'encounter-speaker',turn);add('p',line.body,undefined,turn);}}else if(page.dialogue){const panel=add('div',undefined,'dialogue-panel',d);add('div',page.speaker,'dialogue-name',panel);add('p',page.body,undefined,panel);}else{add('h2',page.title,undefined,d);add('p',page.body,undefined,d);}if(page.knowledge!==undefined){const newBook=!acquired[page.knowledge];acquired[page.knowledge]=true;knowledgePanel(page.knowledge,d);add('div',newBook?'✦ 新たな積分の知識を獲得！':'✦ 発見済みの原典','acquisition',d);}eventCinematic(page,pages[i-1],d);const a=add('div',undefined,'actions story-actions');if(i>0)a.append(btn('戻る',()=>playStory(pages,onDone,lastLabel,i-1),'story-back'));const nextKnowledge=pages.findIndex((p,j)=>j>i&&p.knowledge!==undefined&&!acquired[p.knowledge]);if(nextKnowledge>=0)a.append(btn('原典へ進む',()=>playStory(pages,onDone,lastLabel,nextKnowledge),'story-skip'));else if(page.knowledge===undefined)a.append(btn('イベントをスキップ',onDone,'story-skip'));a.append(btn(i===pages.length-1?lastLabel:'次へ',()=>i===pages.length-1?onDone():playStory(pages,onDone,lastLabel,i+1),'primary'));add('small',`${i+1} / ${pages.length}　・ Enter で進む`,'muted story-progress',a);renderMath();}
+
+/* v74: paginate the existing text using the actual available reading area. No dialogue is removed. */
+const compactGameplay=()=>matchMedia('(max-width:760px),(max-height:700px)').matches;
+function storyControls(a,pages,onDone,lastLabel,i,part=0,total=1,move=null){
+ a.replaceChildren();
+ if(i>0||part>0)a.append(btn('戻る',()=>part>0?move(part-1):playStory(pages,onDone,lastLabel,i-1,-1),'story-back'));
+ const nextKnowledge=pages.findIndex((p,j)=>j>i&&p.knowledge!==undefined&&!acquired[p.knowledge]);
+ if(nextKnowledge>=0)a.append(btn('原典へ進む',()=>playStory(pages,onDone,lastLabel,nextKnowledge),'story-skip'));
+ else if(pages[i].knowledge===undefined)a.append(btn('イベントをスキップ',onDone,'story-skip'));
+ const lastPart=part===total-1;
+ a.append(btn(lastPart&&i===pages.length-1?lastLabel:'次へ',()=>!lastPart?move(part+1):i===pages.length-1?onDone():playStory(pages,onDone,lastLabel,i+1),'primary'));
+ add('small',`${i+1} / ${pages.length}${total>1?' ・ '+(part+1)+' / '+total+' 頁':''}`,'muted story-progress',a);
+}
+function paginateStory(d,a,pages,onDone,lastLabel,i,initialPart){
+ const blocks=[];
+ const push=(kind,text,who='')=>{if(text&&text.trim())blocks.push({kind,text,who})};
+ for(const child of [...d.children]){
+  if(child.matches('.speaker,.resident-art,.encounter-art,.standalone-story-art,.relic-illustration'))continue;
+  if(child.matches('h2'))push('h2',child.textContent);
+  else if(child.matches('p'))push('p',child.textContent);
+  else if(child.matches('.dialogue-panel')){push('name',child.querySelector('.dialogue-name')?.textContent);push('p',child.querySelector('p')?.textContent);}
+  else if(child.matches('.encounter-transcript')){for(const turn of child.children){if(turn.matches('p'))push('p',turn.textContent);else{push('name',turn.querySelector('.encounter-speaker')?.textContent,turn.classList.contains('hero-turn')?'hero-turn':'');push('p',turn.querySelector('p')?.textContent);}}}
+  else continue;
+  child.remove();
+ }
+ if(!blocks.length)return;
+ d.classList.add('paged-story');
+ const reading=add('div',undefined,'story-reading',d);
+ const nodeFor=(b,text=b.text)=>el(b.kind==='name'?'div':b.kind,text,b.kind==='name'?'reading-name '+b.who:undefined);
+ let sheets=[],part=0;
+ const fits=()=>reading.scrollHeight<=reading.clientHeight+1;
+ function repaginate(preserve=false){
+  if(!reading.isConnected)return;
+  const old=preserve?sheets.slice(0,part).reduce((n,arr)=>n+arr.reduce((m,b)=>m+b.text.length,0),0):0;
+  sheets=[];reading.replaceChildren();let current=[];
+  const seal=()=>{if(current.length){sheets.push(current);current=[];reading.replaceChildren();}};
+  const place=(b)=>{current.push(b);reading.append(nodeFor(b));};
+  for(let j=0;j<blocks.length;j++){
+   const b=blocks[j];
+   if(b.kind==='name'||b.kind==='h2'){
+    const heading=nodeFor(b);reading.append(heading);
+    const next=blocks[j+1];const probe=next&&next.kind==='p'?nodeFor(next,Array.from(next.text).slice(0,18).join('')):null;
+    if(probe)reading.append(probe);
+    const okay=fits();probe?.remove();heading.remove();
+    if(!okay&&current.length)seal();place(b);continue;
+   }
+   let rest=b.text;
+   while(rest.length){
+    const probe=nodeFor(b,rest);reading.append(probe);
+    if(fits()){current.push({...b,text:rest});break;}
+    const chars=Array.from(rest);let lo=0,hi=chars.length;
+    while(lo<hi){const mid=Math.ceil((lo+hi)/2);probe.textContent=chars.slice(0,mid).join('');if(fits())lo=mid;else hi=mid-1;}
+    probe.remove();
+    if(lo===0&&current.length){seal();continue;}
+    let take=Math.max(1,lo);
+    if(take<chars.length){const lower=Math.floor(take*.6);for(let k=take-1;k>=lower;k--){if('。！？\n'.includes(chars[k])){take=k+1;break;}}}
+    place({...b,text:chars.slice(0,take).join('')});rest=chars.slice(take).join('');seal();
+   }
+  }
+  seal();if(!sheets.length)sheets=[blocks];
+  if(preserve){let count=0;part=0;while(part<sheets.length-1&&count+sheets[part].reduce((n,b)=>n+b.text.length,0)<=old){count+=sheets[part].reduce((n,b)=>n+b.text.length,0);part++;}}
+  else part=initialPart<0?sheets.length-1:Math.min(initialPart,sheets.length-1);
+  show(part);
+ }
+ function show(n){part=n;reading.replaceChildren(...sheets[part].map(b=>nodeFor(b)));reading.scrollTop=0;storyControls(a,pages,onDone,lastLabel,i,part,sheets.length,show);}
+ // Controls must occupy their final height before measuring.
+ storyControls(a,pages,onDone,lastLabel,i);
+ repaginate();
+ // Reflow if the address bar or device orientation changes.
+ let lastW=reading.clientWidth,lastH=reading.clientHeight;
+ const obs=new ResizeObserver(()=>{if(!reading.isConnected){obs.disconnect();return;}const w=reading.clientWidth,h=reading.clientHeight;if(Math.abs(w-lastW)>2||Math.abs(h-lastH)>2){lastW=w;lastH=h;repaginate(true);}});
+ obs.observe(reading);
+}
+function fitBattleLayout(){
+ app.classList.remove('short-battle');const c=app.querySelector('.choices');
+ if(!c)return;const tm=app.querySelector('.timer'),act=app.querySelector('.actions');
+ if(tm&&act){if(compactGameplay()){tm.append(act);tm.classList.add('with-hint');}else{app.append(act);tm.classList.remove('with-hint');}}
+ c.classList.remove('wide-answers');if(!compactGameplay())return;
+ // Keep long mathematical expressions legible rather than shrinking them excessively.
+ const tooWide=[...c.querySelectorAll('.choice .math')].some(m=>{const svg=m.querySelector('svg');if(!svg)return false;const w=parseFloat(svg.getAttribute('width'));const units=svg.getAttribute('width')||'';const natural=units.endsWith('ex')?w*parseFloat(getComputedStyle(m).fontSize)*.5:units.endsWith('em')?w*parseFloat(getComputedStyle(m).fontSize):svg.getBoundingClientRect().width;return natural>m.clientWidth*1.35;});
+ if(tooWide)c.classList.add('wide-answers');
+ if(document.documentElement.scrollHeight>window.innerHeight+4)app.classList.add('short-battle');
+}
+
+function playStory(pages,onDone,lastLabel='次へ',i=0,initialPart=0){window.scrollTo(0,0);invalidate();phase='story';const page=pages[i];setBgm(storyBgm(page));app.replaceChildren();const d=add('div',undefined,'story'+(page.dialogue?' dialogue-story':' enter-event')+(page.locationIntro?' location-intro':'')+((ART_MONSTERS[page.art]||MONSTERS[page.art])?' encounter-story':''));add('div',page.chapter||page.speaker,'speaker',d);if(ART_MONSTERS[page.art]||MONSTERS[page.art]){const encounter=add('div',undefined,'encounter-art solo-enemy-art',d);addHTML('div',storyArt(page.locationArt||stages.find(stage=>stage.monster===page.art)?.art||'land'),'encounter-bg',encounter);const w=add('div',undefined,'monsterWrap',encounter);setMonsterViewVars(w,page.art,'encounter');addHTML('div',monsterArt(page.art),undefined,w);if(page.dialogue&&page.active==='hero')w.classList.add('listening');}else if(page.art==='book'&&page.knowledge!==undefined){const art=add('div',undefined,'relic-illustration',d);art.append(bookCover(page.knowledge));}else if(page.portrait){residentArt(page,d);}else if(page.soloHero!==undefined){heroOnlyArt(page,d);}else addHTML('div',storyArt(page.art),'standalone-story-art',d);if(page.exchange){add('h2',page.title,undefined,d);add('p',page.body,'encounter-intro',d);const panel=add('div',undefined,'encounter-transcript',d);for(const line of page.exchange){if(line.active==='narration'){add('p',line.body,'encounter-final',panel);continue;}const turn=add('div',undefined,'encounter-turn '+(line.active==='hero'?'hero-turn':'enemy-turn'),panel);add('div',line.speaker,'encounter-speaker',turn);add('p',line.body,undefined,turn);}}else if(page.dialogue){const panel=add('div',undefined,'dialogue-panel',d);add('div',page.speaker,'dialogue-name',panel);add('p',page.body,undefined,panel);}else{add('h2',page.title,undefined,d);add('p',page.body,undefined,d);}if(page.knowledge!==undefined){const newBook=!acquired[page.knowledge];acquired[page.knowledge]=true;knowledgePanel(page.knowledge,d);add('div',newBook?'✦ 新たな積分の知識を獲得！':'✦ 発見済みの原典','acquisition',d);}eventCinematic(page,pages[i-1],d);const a=add('div',undefined,'actions story-actions');storyControls(a,pages,onDone,lastLabel,i);if(page.knowledge===undefined&&compactGameplay())paginateStory(d,a,pages,onDone,lastLabel,i,initialPart);renderMath();}
 function showStory(){playStory(storyPages,()=>{storySeen=true;map()},'旅立つ');}
 function readChronicle(){const pages=[...storyPages];chapterStories.forEach((c,i)=>{if(cleared[i])pages.push(...c.before,...c.after)});playStory(pages,map,'地図へ');}
 
@@ -876,7 +1043,7 @@ function render(msg='',kind=''){
     act.append(btn(hintUsed?'ヒントを再表示':'ヒントを見る',()=>{if(phase!=='answer')return;if(tickID!==null&&performance.now()>=deadline){timeOut();return;}if(!hintUsed){hintUsed=true;hints++}render(q.h,'hint')}));
   }
   const actionButtons=[...act.querySelectorAll('button')];if(effect||phase==='answer')actionButtons.forEach(b=>b.disabled=true);
-  const mathReady=renderMath();const animationReady=presentFX(scene,effect,token);
+  fitBattleLayout();const mathReady=renderMath();const animationReady=presentFX(scene,effect,token);
   animationReady.then(()=>{if(token!==viewToken)return;if(phase==='fatal'||phase==='timeout'){presentLoss(scene,phase==='timeout'?'time':'life',token);return;}if(phase!=='answer')actionButtons.forEach(b=>b.disabled=false);});
   Promise.all([mathReady,animationReady]).then(()=>{if(token!==viewToken||phase!=='answer')return;app.querySelectorAll('.choice').forEach(b=>b.disabled=false);actionButtons.forEach(b=>b.disabled=false);beginTimer();});
 }
@@ -946,6 +1113,7 @@ document.addEventListener('keydown',e=>{
   if(/^[1-4]$/.test(e.key)&&c.length){e.preventDefault(); c[Number(e.key)-1]?.click();}
   else if(e.key==='Enter'&&app.querySelector('.actions .primary')&&['story','won','timeout','lost','finished'].includes(phase)){e.preventDefault(); app.querySelector('.actions .primary').click();}
 });
+window.addEventListener('resize',()=>{if(app.querySelector('.battleframe'))fitBattleLayout();});
 showStory();
 </script>
 </body>
